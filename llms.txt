@@ -1,0 +1,34 @@
+# rust-agent-skills
+
+> Central hub and one-command installer for 12 portable AI agent skills for Rust and Cargo work, installable into Cursor, Claude Code, Codex, or any skills directory.
+
+Repository: https://github.com/Innerdialogue/rust-agent-skills
+
+All links below are relative to the repository root, so this index works offline, in forks, and on GitHub. Each skill's executable Cargo fixture suite lives in its standalone repository, https://github.com/Innerdialogue/<name>.
+
+## Skills
+
+- [rust-systematic-debugging](skills/rust-systematic-debugging/SKILL.md): Reproduce, isolate, and diagnose Rust runtime misbehaviour (panics, flaky tests, regressions, async hangs, suspected UB) with evidence before fixing.
+- [rust-codebase-architecture](skills/rust-codebase-architecture/SKILL.md): Audit crates and workspaces for shallow or leaky module seams, report deepening candidates, and refactor a chosen one safely.
+- [rust-code-simplification](skills/rust-code-simplification/SKILL.md): Simplify working Rust code for clarity without changing behaviour.
+- [rust-verification-before-completion](skills/rust-verification-before-completion/SKILL.md): Require fresh Cargo verification and explicit Passed, Failed, or Not run evidence before claiming Rust work is done.
+- [rust-safe-refactor](skills/rust-safe-refactor/SKILL.md): Restructure Rust crates in small, reversible, characterization-tested steps while preserving APIs and behaviour (Apache-2.0).
+- [rust-constraint-gates](skills/rust-constraint-gates/SKILL.md): Turn Rust rules and review findings into machine-enforced lint, type-system, boundary, and architecture-test gates.
+- [rust-receiving-code-review](skills/rust-receiving-code-review/SKILL.md): Classify, verify, and apply Rust code-review feedback with technical rigour and evidence-based pushback.
+- [rust-deprecation-migration](skills/rust-deprecation-migration/SKILL.md): Deprecate and migrate public Rust APIs with shims and parity tests, without silent semver breaks.
+- [rust-finishing-a-branch](skills/rust-finishing-a-branch/SKILL.md): Finish a Rust branch with a fresh pre-handoff Cargo gate, diff hygiene checks, and safe merge, PR, keep, or discard options.
+- [rust-dependency-upgrade](skills/rust-dependency-upgrade/SKILL.md): Plan, perform, and verify safe incremental Cargo dependency upgrades with risk triage and rollback rules.
+- [rust-test-driven-development](skills/rust-test-driven-development/SKILL.md): Drive Rust feature work and bug fixes with strict Red-Green-Refactor in Cargo.
+- [rust-performance-optimization](skills/rust-performance-optimization/SKILL.md): Optimise Rust code measure-first in --release builds using deterministic work metrics.
+
+## Hub files
+
+- [README.md](README.md): Pitch, one-command install examples, 12-skill table, verification, tested hosts, attribution, and licence.
+- [AGENTS.md](AGENTS.md): Instructions for coding agents editing this hub repository.
+- [scripts/install.sh](scripts/install.sh): POSIX sh installer with --list, --all, --target, --dry-run, and --help.
+- [scripts/install.ps1](scripts/install.ps1): Windows PowerShell installer with -List, -All, -Target, -DryRun, and -Skills.
+- [scripts/verify.sh](scripts/verify.sh): Validates skill metadata, licence files, llms.txt links, and the installer.
+- [.github/workflows/ci.yml](.github/workflows/ci.yml): Read-only CI (contents: read) running scripts/verify.sh.
+- [LICENSE](LICENSE): MIT licence for this repository.
+- [skills/rust-safe-refactor/LICENSE](skills/rust-safe-refactor/LICENSE): Apache-2.0 licence that applies to the rust-safe-refactor skill.
+- [skills/rust-safe-refactor/NOTICE](skills/rust-safe-refactor/NOTICE): Apache-2.0 attribution notice for the rust-safe-refactor skill.

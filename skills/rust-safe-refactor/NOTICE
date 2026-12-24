@@ -1,0 +1,8 @@
+rust-safe-refactor
+Copyright 2026 innerdialogue
+
+This product includes software developed as part of the Caveman project:
+Caveman (https://github.com/JuliusBrussee/caveman), skills/safe-refactor/SKILL.md
+Copyright 2026 Julius Brussee
+Licensed under the Apache License, Version 2.0.
+The rust-safe-refactor skill is adapted for Rust from that skill.

@@ -15,50 +15,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Validate skill metadata
-        run: |
-          set -u
-          status=0
-          for skill in rust-systematic-debugging rust-compiler-fix rust-code-review; do
-            file="$skill/SKILL.md"
-            if [ ! -f "$file" ]; then
-              echo "MISSING $file"
-              status=1
-              continue
-            fi
-            if [ "$(sed -n '1p' "$file" | tr -d '')" != "---" ]; then
-              echo "BAD     $file does not start with YAML frontmatter"
-              status=1
-              continue
-            fi
-            ok=1
-            for key in name description; do
-              if ! awk -v key="$key" '
-                NR == 1 { next }
-                /^---[[:space:]]*?$/ { exit }
-                index($0, key ":") == 1 {
-                  value = substr($0, length(key) + 2)
-                  gsub(//, "", value)
-                  gsub(/^[[:space:]]+|[[:space:]]+$/, "", value)
-                  if (value ~ /^".*"$/ || value ~ /^'"'"'.*'"'"'$/) value = substr(value, 2, length(value) - 2)
-                  gsub(/^[[:space:]]+|[[:space:]]+$/, "", value)
-                  if (value != "") found = 1
-                  exit
-                }
-                END { exit found ? 0 : 1 }
-              ' "$file"; then
-                echo "BAD     $file has no non-empty $key: field"
-                ok=0
-              fi
-            done
-            if [ "$ok" -eq 1 ]; then echo "OK      $file"; else status=1; fi
-          done
-          exit $status
-
-      - name: Print toolchain versions
-        run: |
-          rustc --version
-          cargo --version
-
-      - name: Verify rust-systematic-debugging fixtures
-        run: sh rust-systematic-debugging/fixtures/verify.sh
+      - name: Verify hub skills, links, and installer
+        run: sh scripts/verify.sh
