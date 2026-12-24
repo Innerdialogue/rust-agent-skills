@@ -4,19 +4,6 @@
 
 set -eu
 
-SKILLS="rust-systematic-debugging
-rust-codebase-architecture
-rust-code-simplification
-rust-verification-before-completion
-rust-safe-refactor
-rust-constraint-gates
-rust-receiving-code-review
-rust-deprecation-migration
-rust-finishing-a-branch
-rust-dependency-upgrade
-rust-test-driven-development
-rust-performance-optimization"
-
 SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
 REPO_ROOT=$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd -P)
 SRC_ROOT="$REPO_ROOT/skills"
@@ -29,7 +16,7 @@ Install Rust agent skills from this repository into a coding agent's skills dire
 
 Options:
   --list                 List the available skills and exit.
-  --all                  Install all 12 skills.
+  --all                  Install all available skills.
   --target TARGET        cursor, claude, codex, or a directory path (default: cursor).
                            cursor -> ${HOME}/.cursor/skills
                            claude -> ${HOME}/.claude/skills
@@ -55,6 +42,23 @@ die() {
   printf 'install.sh: error: %s\n' "$1" >&2
   exit 1
 }
+
+# Discover every skill folder (skills/<name>/SKILL.md) so the installer scales
+# with the repository. Only plain lowercase names are accepted.
+discover_skills() {
+  for d in "$SRC_ROOT"/*/; do
+    [ -f "${d}SKILL.md" ] || continue
+    n=${d%/}
+    n=${n##*/}
+    case $n in
+      *[!a-z0-9-]*|-*|*-|*--*|"") continue ;;
+    esac
+    printf '%s\n' "$n"
+  done | LC_ALL=C sort
+}
+
+SKILLS=$(discover_skills)
+[ -n "$SKILLS" ] || die "no skills found under $SRC_ROOT"
 
 list_skills() {
   for s in $SKILLS; do

@@ -27,21 +27,6 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-$AllSkills = @(
-  'rust-systematic-debugging',
-  'rust-codebase-architecture',
-  'rust-code-simplification',
-  'rust-verification-before-completion',
-  'rust-safe-refactor',
-  'rust-constraint-gates',
-  'rust-receiving-code-review',
-  'rust-deprecation-migration',
-  'rust-finishing-a-branch',
-  'rust-dependency-upgrade',
-  'rust-test-driven-development',
-  'rust-performance-optimization'
-)
-
 $RepoRoot = Split-Path -Parent $PSScriptRoot
 $SrcRoot = Join-Path $RepoRoot 'skills'
 
@@ -53,7 +38,7 @@ Install Rust agent skills from this repository into a coding agent's skills dire
 
 Options:
   -List                  List the available skills and exit.
-  -All                   Install all 12 skills.
+  -All                   Install all available skills.
   -Target TARGET         cursor, claude, codex, or a directory path (default: cursor).
                            cursor -> ~/.cursor/skills
                            claude -> ~/.claude/skills
@@ -89,6 +74,23 @@ function Resolve-SkillName([string]$Name) {
   }
   return $null
 }
+
+# Discover every skill folder (skills/<name>/SKILL.md) so the installer scales
+# with the repository. Only plain lowercase names are accepted.
+$AllSkills = @()
+if (Test-Path -LiteralPath $SrcRoot -PathType Container) {
+  $AllSkills = @(
+    Get-ChildItem -LiteralPath $SrcRoot -Directory -Force |
+      Where-Object {
+        $_.Name -cmatch '^[a-z0-9]([a-z0-9-]*[a-z0-9])?$' -and -not $_.Name.Contains('--') -and
+        (Test-Path -LiteralPath (Join-Path $_.FullName 'SKILL.md') -PathType Leaf)
+      } |
+      ForEach-Object { $_.Name }
+  )
+  $AllSkills = [string[]]$AllSkills
+  [Array]::Sort($AllSkills, [System.StringComparer]::Ordinal)
+}
+if ($AllSkills.Count -eq 0) { Stop-WithError "no skills found under $SrcRoot" }
 
 if ($Help) { Show-Usage; exit 0 }
 
