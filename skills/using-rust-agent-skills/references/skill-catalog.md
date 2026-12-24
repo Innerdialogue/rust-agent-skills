@@ -1,6 +1,6 @@
 # Skill Catalogue
 
-One hundred skills in 10 categories of 10: the `using-rust-agent-skills` router, the 12 flagship workflow skills, and 87 focused domain skills. Paths are relative to the collection root (`skills/<name>/SKILL.md`). Load one skill by default, two only when the task spans two concerns.
+One hundred and five skills (100+): categories 1-10 hold 10 skills each, and category 11 holds 5 bonus skills. The collection is the `using-rust-agent-skills` router, the 12 flagship workflow skills, and 92 focused domain skills. Paths are relative to the collection root (`skills/<name>/SKILL.md`). Load one skill by default, two only when the task spans two concerns.
 
 ## 1. Core Engineering & Workflow
 
@@ -151,3 +151,13 @@ One hundred skills in 10 categories of 10: the `using-rust-agent-skills` router,
 | `rust-docker-minimal-rust-images` | Build small, secure Docker images for Rust with multi-stage and cargo-chef builds, minimal runtime bases, non-root users, and tight .dockerignore files. | Release profile tuning alone (see `rust-cross-compilation-and-release-builds`). |
 | `rust-changelog-and-release-automation` | Set up maintainable releases: changelogs with git-cliff, version bumps and release PRs with release-plz or cargo-release, dry-run gates, tags, and artifacts. | Deciding whether a change is breaking (see `rust-semver-and-breaking-changes`). |
 | `rust-code-review-checklist` | Review a Rust diff, pull request, or snippet with a severity-ordered checklist, write actionable comments, and stay read-only unless asked to change code. | Acting on review feedback you received (see `rust-receiving-code-review`). |
+
+## 11. Data, Time, Text, Caching & Workflows (5)
+
+| Skill | Scope | Do not use for |
+|---|---|---|
+| `rust-time-and-dates` | Monotonic vs wall clocks, elapsed time and timeouts, UTC and RFC 3339 timestamps, time zones, DST gaps and folds, and injectable clocks for deterministic tests. | Deterministic async tests with Tokio paused time as the main topic (see `rust-async-testing`). |
+| `rust-regex-and-text-processing` | Compile `regex::Regex` once with `LazyLock`/`OnceLock`, respect UTF-8 byte, char, and grapheme boundaries, avoid catastrophic backtracking, and build strings linearly. | Structured grammars and parser combinators (see `rust-parser-combinators`). |
+| `rust-state-machines-and-workflows` | Model workflows, protocol states, and job lifecycles with enums that carry state-specific data, explicit transitions, and exhaustive matching. | Compile-time typestate that makes invalid states unrepresentable (see `rust-typestate-and-newtypes`). |
+| `rust-caching-and-memoization` | Bounded in-memory caches and memoization: capacity, LRU-style eviction, TTL/TTI expiry, single-flight loading against stampedes, and explicit invalidation. | Cache-friendly memory layout and locality (see `rust-cache-friendly-data-layout`). |
+| `rust-database-connection-and-transactions` | Transaction boundaries, isolation levels and serialization retries, idempotency keys, optimistic concurrency or row locks, N+1 elimination, and repository boundaries. | sqlx query syntax, compile-time checked queries, and migrations (see `rust-sqlx-queries-and-migrations`). |

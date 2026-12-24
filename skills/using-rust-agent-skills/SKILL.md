@@ -1,6 +1,6 @@
 ---
 name: using-rust-agent-skills
-description: Route a Rust task or compiler/runtime symptom to the right skill in the rust-agent-skills collection. Use at the start of a Rust task when it is unclear which skill applies, when a rustc error code or failure mode could belong to several skills, or when asked which Rust skill to load. Maps tasks to all 100 skills across 10 categories (core workflow, ownership and types, crates and workspaces, async and concurrency, performance, testing, web and databases, CLI and systems, unsafe and security, and macros, tooling, and CI/CD), loads only the 1-2 skills the task needs, and hands back control when no skill fits.
+description: Route a Rust task or compiler/runtime symptom to the right skill in the rust-agent-skills collection. Use at the start of a Rust task when it is unclear which skill applies, when a rustc error code or failure mode could belong to several skills, or when asked which Rust skill to load. Maps tasks to all 105 skills (100+) across 11 categories (core workflow, ownership and types, crates and workspaces, async and concurrency, performance, testing, web and databases, CLI and systems, unsafe and security, macros, tooling, and CI/CD, and data, time, text, caching, and workflows), loads only the 1-2 skills the task needs, and hands back control when no skill fits.
 ---
 
 # Using Rust Agent Skills
@@ -183,6 +183,16 @@ This is the router for the `rust-agent-skills` collection. It decides which skil
 | Changelogs, git-cliff, release-plz, cargo-release, release tags, release artifacts, publishing credentials | `rust-changelog-and-release-automation` |
 | Review someone else's Rust diff or PR with a severity-ordered checklist (distinct from acting on review feedback received) | `rust-code-review-checklist` |
 
+### By data, time, text, caching, and workflows topic
+
+| Signal | Load |
+|---|---|
+| Instant vs SystemTime, elapsed time and timeouts, UTC/RFC 3339 timestamps, time zones, DST gaps and folds, injectable clocks, time-dependent flaky tests | `rust-time-and-dates` |
+| Regex compiled inside a loop, LazyLock/OnceLock for compiled patterns, slicing or truncating strings by index, UTF-8 char and grapheme boundaries, ReDoS or user-supplied patterns, quadratic string building | `rust-regex-and-text-processing` |
+| Workflow, protocol, or job lifecycle state; is_x flags plus Option fields that are only sometimes valid; invalid transitions or partial updates; runtime event-driven state | `rust-state-machines-and-workflows` |
+| In-memory cache or memoization, unbounded HashMap cache growth, capacity/LRU eviction, TTL/TTI expiry, cache stampedes, stale cached data after writes | `rust-caching-and-memoization` |
+| Transaction boundaries, isolation levels, serialization failures, idempotency keys for retried writes, lost updates, optimistic locking, N+1 queries, database handles in domain logic | `rust-database-connection-and-transactions` |
+
 Full catalogue with one-line scopes: [references/skill-catalog.md](references/skill-catalog.md). Worked routing decisions: [references/routing-examples.md](references/routing-examples.md).
 
 ## Common Combinations (load the second only when its phase starts)
@@ -212,5 +222,5 @@ Full catalogue with one-line scopes: [references/skill-catalog.md](references/sk
 
 ## References
 
-- [references/skill-catalog.md](references/skill-catalog.md): all 100 skills in 10 categories, with scope and "do not use for" notes.
+- [references/skill-catalog.md](references/skill-catalog.md): all 105 skills (100+) in 11 categories, with scope and "do not use for" notes.
 - [references/routing-examples.md](references/routing-examples.md): worked examples of routing decisions and minimal loading.

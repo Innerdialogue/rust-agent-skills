@@ -2,13 +2,13 @@
 
 ## Purpose
 
-This repository is the central hub, router, and installer for 100 portable AI agent skills for Rust and Cargo work, organised into 10 categories of 10: the `using-rust-agent-skills` router, 12 flagship workflow skills, and 87 focused domain skills. It contains each skill's `SKILL.md` and `references/` folder under `skills/<name>/`, plus POSIX `sh` and PowerShell installers. The executable Cargo fixture suites of the 12 flagship skills live in each skill's standalone repository (`https://github.com/Innerdialogue/<name>`), not here.
+This repository is the central hub, router, and installer for 100+ portable AI agent skills for Rust and Cargo work (105 skills organised into 11 categories: categories 1-10 hold 10 skills each, and category 11 holds 5 bonus skills): the `using-rust-agent-skills` router, 12 flagship workflow skills, and 92 focused domain skills. It contains each skill's `SKILL.md` and `references/` folder under `skills/<name>/`, plus POSIX `sh` and PowerShell installers. The executable Cargo fixture suites of the 12 flagship skills live in each skill's standalone repository (`https://github.com/Innerdialogue/<name>`), not here.
 
 ## Repository layout
 
 ```
 rust-agent-skills/
-├── README.md                 # pitch, install commands, 100 skills in 10 categories, verification, licence
+├── README.md                 # pitch, install commands, 105 skills in 11 categories, verification, licence
 ├── AGENTS.md                 # this file
 ├── llms.txt                  # machine-readable index of the skills and hub files
 ├── LICENSE                   # MIT licence for this repository
@@ -20,7 +20,7 @@ rust-agent-skills/
 │   └── verify.sh             # hub verification script
 └── skills/
     ├── using-rust-agent-skills/   # router: maps a task to the right skill(s)
-    └── <name>/               # 100 skill folders in total
+    └── <name>/               # 105 skill folders in total
         ├── SKILL.md          # flagship skills: copied verbatim from the standalone repository
         ├── references/       # flagship skills: copied verbatim from the standalone repository
         ├── LICENSE           # rust-safe-refactor only: Apache-2.0
@@ -33,7 +33,7 @@ rust-agent-skills/
 sh scripts/verify.sh
 ```
 
-The script discovers every skill folder under `skills/`, checks that there are at least 100 and that each `skills/<name>/SKILL.md` has valid YAML frontmatter (`name` matching the folder, single-line non-empty `description`) and a `references/` folder, checks that every `references/` link in the skill files resolves, checks that `skills/rust-safe-refactor/LICENSE` and `NOTICE` exist, checks that every relative link in `README.md`, `AGENTS.md`, and `llms.txt` resolves and that `README.md` and `llms.txt` link every skill, syntax-checks `scripts/install.sh` with `sh -n` and `dash -n`, and runs `--list` and `--all --target <temporary directory>` to confirm every discovered skill installs identically. It also checks that invalid skill names are rejected, that the repository's own `skills/` directory is refused as a target, and that `--dry-run` writes nothing. It removes its temporary directory afterwards and exits non-zero on any failure.
+The script discovers every skill folder under `skills/`, checks that there are at least 105 and that each `skills/<name>/SKILL.md` has valid YAML frontmatter (`name` matching the folder, single-line non-empty `description`) and a `references/` folder, checks that every `references/` link in the skill files resolves, checks that `skills/rust-safe-refactor/LICENSE` and `NOTICE` exist, checks that every relative link in `README.md`, `AGENTS.md`, and `llms.txt` resolves and that `README.md` and `llms.txt` link every skill, syntax-checks `scripts/install.sh` with `sh -n` and `dash -n`, and runs `--list` and `--all --target <temporary directory>` to confirm every discovered skill installs identically. It also checks that invalid skill names are rejected, that the repository's own `skills/` directory is refused as a target, and that `--dry-run` writes nothing. It removes its temporary directory afterwards and exits non-zero on any failure.
 
 ## Rules for agents editing this hub
 

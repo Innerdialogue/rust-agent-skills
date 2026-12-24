@@ -7,7 +7,7 @@
 
 set -u
 
-MIN_SKILLS=100
+MIN_SKILLS=105
 
 SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
 REPO_ROOT=$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd -P)

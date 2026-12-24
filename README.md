@@ -2,16 +2,16 @@
 
 [![CI](https://github.com/Innerdialogue/rust-agent-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/Innerdialogue/rust-agent-skills/actions/workflows/ci.yml)
 
-A central hub of 100 portable AI agent skills for Rust and Cargo work, organised into 10 categories, with a router skill (`using-rust-agent-skills`) that picks the right skill for a task, and one-command installers that copy any or all of the skills into the skills directory of Cursor, Claude Code, Codex, or any other path.
+A central hub of 100+ portable AI agent skills for Rust and Cargo work (105 skills across 11 categories), with a router skill (`using-rust-agent-skills`) that picks the right skill for a task, and one-command installers that copy any or all of the skills into the skills directory of Cursor, Claude Code, Codex, or any other path.
 
-The collection contains the 12 flagship skills, each of which also has its own standalone repository with executable Cargo fixtures; the `using-rust-agent-skills` router; and 87 focused domain skills covering ownership and types, crates and workspaces, async and concurrency, performance, testing, web services and databases, CLI and systems, unsafe Rust and security, and macros, tooling, and CI/CD.
+The collection contains the 12 flagship skills, each of which also has its own standalone repository with executable Cargo fixtures; the `using-rust-agent-skills` router; and 92 focused domain skills covering ownership and types, crates and workspaces, async and concurrency, performance, testing, web services and databases, CLI and systems, unsafe Rust and security, macros, tooling, and CI/CD, and data, time, text, caching, and workflows.
 
 ## Quick install
 
 Clone this repository, then from its root:
 
 ```sh
-# List all available skills (100)
+# List all available skills (105)
 sh scripts/install.sh --list
 
 # Install all skills for Cursor (~/.cursor/skills, the default target)
@@ -42,7 +42,7 @@ You can also copy a `skills/<name>/` folder by hand into your agent's skills dir
 
 ## Skills
 
-The 100 skills are grouped into 10 categories of 10. Start with [`using-rust-agent-skills`](skills/using-rust-agent-skills/SKILL.md) if you are not sure which skill fits a task. **Flagship** marks the 12 flagship skills that also have a standalone repository with executable Cargo fixtures.
+The 105 skills (100+) are grouped into 11 categories: categories 1-10 contain 10 skills each, and category 11 contains 5 bonus skills. Start with [`using-rust-agent-skills`](skills/using-rust-agent-skills/SKILL.md) if you are not sure which skill fits a task. **Flagship** marks the 12 flagship skills that also have a standalone repository with executable Cargo fixtures.
 
 ### 1. Core Engineering & Workflow
 
@@ -194,7 +194,17 @@ The 100 skills are grouped into 10 categories of 10. Start with [`using-rust-age
 | [`rust-changelog-and-release-automation`](skills/rust-changelog-and-release-automation/SKILL.md) | Set up maintainable releases: changelogs with git-cliff, version bumps and release PRs with release-plz or cargo-release, dry-run gates, tags, and artifacts. | MIT | — |
 | [`rust-code-review-checklist`](skills/rust-code-review-checklist/SKILL.md) | Review a Rust diff, pull request, or snippet with a severity-ordered checklist, write actionable comments, and stay read-only unless asked to change code. | MIT | — |
 
-The 12 flagship `SKILL.md` files and their `references/` folders are copied verbatim from their standalone repositories. The router and the 87 domain skills are written for this hub.
+### 11. Data, Time, Text, Caching & Workflows (5)
+
+| Skill | What it does | Licence | Standalone repo |
+| --- | --- | --- | --- |
+| [`rust-time-and-dates`](skills/rust-time-and-dates/SKILL.md) | Handle time correctly: monotonic Instant for elapsed time and timeouts, wall-clock timestamps stored and exchanged in UTC with RFC 3339, explicit handling of time zone and DST gaps and folds, and an injected clock for deterministic tests. | MIT | — |
+| [`rust-regex-and-text-processing`](skills/rust-regex-and-text-processing/SKILL.md) | Process text and regular expressions safely: compile regex::Regex once with LazyLock or OnceLock, respect UTF-8 byte, char, and grapheme boundaries when slicing or truncating, avoid catastrophic backtracking on untrusted patterns, and build strings without quadratic reallocation. | MIT | — |
+| [`rust-state-machines-and-workflows`](skills/rust-state-machines-and-workflows/SKILL.md) | Model multi-step workflows, protocol states, and job lifecycles with explicit enums whose variants carry state-specific data, transitions as methods, and exhaustive matching instead of boolean flags and loosely related Option fields. | MIT | — |
+| [`rust-caching-and-memoization`](skills/rust-caching-and-memoization/SKILL.md) | Add in-memory caching and memoization without unbounded growth: bounded caches with capacity, LRU-style eviction, and TTL or TTI expiry, single-flight loading to prevent cache stampedes, and explicit invalidation when underlying data changes. | MIT | — |
+| [`rust-database-connection-and-transactions`](skills/rust-database-connection-and-transactions/SKILL.md) | Design correct database access in services: transaction boundaries around one atomic unit of work, deliberate isolation levels with serialization-failure retries, idempotency keys for retried writes, optimistic concurrency or row locks against lost updates, and N+1 elimination. | MIT | — |
+
+The 12 flagship `SKILL.md` files and their `references/` folders are copied verbatim from their standalone repositories. The router and the 92 domain skills are written for this hub.
 
 ### Fixtures live in the standalone repositories
 
@@ -221,7 +231,7 @@ rust-agent-skills/
     ├── rust-systematic-debugging/
     │   ├── SKILL.md
     │   └── references/
-    ├── ...                   # 100 skill folders in total
+    ├── ...                   # 105 skill folders in total
     └── rust-safe-refactor/
         ├── SKILL.md
         ├── references/
@@ -243,7 +253,7 @@ From the repository root:
 sh scripts/verify.sh
 ```
 
-The script discovers every skill folder under `skills/`, checks that there are at least 100 and that each `skills/<name>/SKILL.md` has valid YAML frontmatter (`name` matching the folder, non-empty `description`), that every `references/` link in the skill files resolves, that `skills/rust-safe-refactor/LICENSE` and `NOTICE` are present, that every relative link in `README.md`, `AGENTS.md`, and `llms.txt` resolves and that `README.md` and `llms.txt` link every skill, that `scripts/install.sh` parses under `sh` and `dash`, and that `--list` and `--all --target <temporary directory>` install every discovered skill identically. It also checks that the installer rejects invalid names and that `--dry-run` writes nothing. It uses a temporary directory and removes it afterwards.
+The script discovers every skill folder under `skills/`, checks that there are at least 105 and that each `skills/<name>/SKILL.md` has valid YAML frontmatter (`name` matching the folder, non-empty `description`), that every `references/` link in the skill files resolves, that `skills/rust-safe-refactor/LICENSE` and `NOTICE` are present, that every relative link in `README.md`, `AGENTS.md`, and `llms.txt` resolves and that `README.md` and `llms.txt` link every skill, that `scripts/install.sh` parses under `sh` and `dash`, and that `--list` and `--all --target <temporary directory>` install every discovered skill identically. It also checks that the installer rejects invalid names and that `--dry-run` writes nothing. It uses a temporary directory and removes it afterwards.
 
 CI runs the same command on every push and pull request to `main` (see [`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
 
@@ -281,4 +291,4 @@ The 12 flagship skills name their upstream source in an Attribution section of t
 | `rust-test-driven-development` | Inspired by [obra/superpowers](https://github.com/obra/superpowers) (MIT, Jesse Vincent) |
 | `rust-performance-optimization` | Inspired by [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (MIT, Addy Osmani) |
 
-The router and the 87 domain skills are original to this repository and are covered by the root MIT licence.
+The router and the 92 domain skills are original to this repository and are covered by the root MIT licence.

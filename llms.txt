@@ -1,6 +1,6 @@
 # rust-agent-skills
 
-> Central hub, router, and one-command installer for 100 portable AI agent skills for Rust and Cargo work, organised into 10 categories and installable into Cursor, Claude Code, Codex, or any skills directory.
+> Central hub, router, and one-command installer for 100+ portable AI agent skills for Rust and Cargo work (105 skills organised into 11 categories), installable into Cursor, Claude Code, Codex, or any skills directory.
 
 Repository: https://github.com/Innerdialogue/rust-agent-skills
 
@@ -136,9 +136,17 @@ All links below are relative to the repository root, so this index works offline
 - [rust-changelog-and-release-automation](skills/rust-changelog-and-release-automation/SKILL.md): Set up maintainable releases: changelogs with git-cliff, version bumps and release PRs with release-plz or cargo-release, dry-run gates, tags, and artifacts.
 - [rust-code-review-checklist](skills/rust-code-review-checklist/SKILL.md): Review a Rust diff, pull request, or snippet with a severity-ordered checklist, write actionable comments, and stay read-only unless asked to change code.
 
+## 11. Data, Time, Text, Caching & Workflows (5)
+
+- [rust-time-and-dates](skills/rust-time-and-dates/SKILL.md): Handle time correctly: monotonic Instant for elapsed time and timeouts, wall-clock timestamps stored and exchanged in UTC with RFC 3339, explicit handling of time zone and DST gaps and folds, and an injected clock for deterministic tests.
+- [rust-regex-and-text-processing](skills/rust-regex-and-text-processing/SKILL.md): Process text and regular expressions safely: compile regex::Regex once with LazyLock or OnceLock, respect UTF-8 byte, char, and grapheme boundaries when slicing or truncating, avoid catastrophic backtracking on untrusted patterns, and build strings without quadratic reallocation.
+- [rust-state-machines-and-workflows](skills/rust-state-machines-and-workflows/SKILL.md): Model multi-step workflows, protocol states, and job lifecycles with explicit enums whose variants carry state-specific data, transitions as methods, and exhaustive matching instead of boolean flags and loosely related Option fields.
+- [rust-caching-and-memoization](skills/rust-caching-and-memoization/SKILL.md): Add in-memory caching and memoization without unbounded growth: bounded caches with capacity, LRU-style eviction, and TTL or TTI expiry, single-flight loading to prevent cache stampedes, and explicit invalidation when underlying data changes.
+- [rust-database-connection-and-transactions](skills/rust-database-connection-and-transactions/SKILL.md): Design correct database access in services: transaction boundaries around one atomic unit of work, deliberate isolation levels with serialization-failure retries, idempotency keys for retried writes, optimistic concurrency or row locks against lost updates, and N+1 elimination.
+
 ## Hub files
 
-- [README.md](README.md): Pitch, one-command install examples, 100 skills in 10 categories, verification, tested hosts, attribution, and licence.
+- [README.md](README.md): Pitch, one-command install examples, 105 skills (100+) in 11 categories, verification, tested hosts, attribution, and licence.
 - [AGENTS.md](AGENTS.md): Instructions for coding agents editing this hub repository.
 - [scripts/install.sh](scripts/install.sh): POSIX sh installer that discovers every skill under skills/, with --list, --all, --target, --dry-run, and --help.
 - [scripts/install.ps1](scripts/install.ps1): Windows PowerShell installer that discovers every skill under skills/, with -List, -All, -Target, -DryRun, and -Skills.
