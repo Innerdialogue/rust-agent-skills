@@ -1,6 +1,6 @@
 # Skill Catalogue
 
-Seventy skills in 7 categories of 10: the `using-rust-agent-skills` router, the 12 flagship workflow skills, and 57 focused domain skills. Paths are relative to the collection root (`skills/<name>/SKILL.md`). Load one skill by default, two only when the task spans two concerns.
+One hundred skills in 10 categories of 10: the `using-rust-agent-skills` router, the 12 flagship workflow skills, and 87 focused domain skills. Paths are relative to the collection root (`skills/<name>/SKILL.md`). Load one skill by default, two only when the task spans two concerns.
 
 ## 1. Core Engineering & Workflow
 
@@ -106,3 +106,48 @@ Seventy skills in 7 categories of 10: the `using-rust-agent-skills` router, the 
 | `rust-opentelemetry-instrumentation` | Wire OpenTelemetry tracing and metrics with OTLP export, context propagation, low-cardinality labels, and sampling. | Local log formatting and filtering (see `rust-structured-logging-and-tracing`). |
 | `rust-graphql-and-grpc-services` | Build tonic gRPC and async-graphql APIs with deadlines, error mapping, streaming backpressure, and DataLoaders. | REST services with axum (see `rust-axum-service-design`). |
 | `rust-rate-limiting-and-middleware` | Configure Tower middleware with correct ordering, per-key rate limiting, concurrency limits, timeouts, and load shedding. | Application-level handler logic. |
+
+## 8. CLI, Systems, IO & Networking
+
+| Skill | Scope | Do not use for |
+|---|---|---|
+| `rust-clap-cli-design` | Design or refactor clap CLIs with derive (Parser, Subcommand, ValueEnum): flag/env precedence, shell completions, and separating parsing from testable library logic. | Non-CLI configuration loading (see `rust-config-and-env-loading`). |
+| `rust-filesystem-and-path-safety` | Handle Path/PathBuf safely: prevent path traversal and symlink escapes, write files atomically, handle non-UTF-8 paths, and avoid filesystem TOCTOU races. | General input validation at service boundaries (see `rust-input-validation-at-boundaries`). |
+| `rust-buffered-io-and-streaming` | Optimise or fix buffered I/O (BufReader, BufWriter), flush safely before drop, reuse line buffers, and stream large files without running out of memory. | Async streams and backpressure (see `rust-streams-and-backpressure`). |
+| `rust-process-and-signal-handling` | Spawn subprocesses safely with std or tokio Command: avoid shell injection and pipe deadlocks, enforce timeouts and kill_on_drop, and handle OS signals. | Async service shutdown orchestration (see `rust-graceful-shutdown`). |
+| `rust-config-and-env-loading` | Load layered configuration (defaults, file, env, CLI flags) with strict serde deserialisation, startup validation, and secrets kept out of files and logs. | Storing secrets safely in memory (see `rust-secrets-and-zeroize`). |
+| `rust-tcp-udp-and-tls-networking` | Write TCP, UDP, and rustls TLS networking code with message framing, partial read/write handling, timeouts, and safe certificate verification. | HTTP client resilience with reqwest (see `rust-http-client-resilience`). |
+| `rust-cross-platform-portability` | Write or audit portable Rust across Linux, macOS, and Windows: path separators, line endings, case sensitivity, and clean cfg(unix)/cfg(windows) isolation. | Cross-compiling release binaries (see `rust-cross-compilation-and-release-builds`). |
+| `rust-terminal-ux-and-exit-codes` | Design CLI terminal output: separate stdout data from stderr diagnostics, detect TTYs, respect NO_COLOR, support --json, and return conventional exit codes. | CLI argument parsing itself (see `rust-clap-cli-design`). |
+| `rust-parser-combinators` | Write zero-copy parsers with winnow or nom, produce contextual parse errors, avoid exponential backtracking, and enforce nesting and input size limits. | Parser performance through borrowing alone (see `rust-zero-copy-parsing`). |
+| `rust-embedded-and-no-std` | Write or port no_std and embedded crates: core versus alloc, fixed-capacity collections such as heapless, panic-free paths, and an additive std feature. | Minimising dependencies in std crates (see `rust-zero-dependency-design`). |
+
+## 9. Unsafe Rust, FFI & Security Auditing
+
+| Skill | Scope | Do not use for |
+|---|---|---|
+| `rust-unsafe-soundness-audit` | Audit unsafe code for undefined behaviour (aliasing, provenance, alignment, validity, MaybeUninit, Send/Sync, FFI), wrap it in sound safe APIs, and check with Miri. | Running Miri itself as the main task (see `rust-miri-ub-checking`). |
+| `rust-safety-comments-and-invariants` | Write or review # Safety docs, // SAFETY comments, and safety invariants, and enable Clippy lints for undocumented unsafe code. | Proving the unsafe code is sound (see `rust-unsafe-soundness-audit`). |
+| `rust-c-ffi-bindgen-and-abi` | Write or review Rust/C boundaries: extern C, repr(C), C strings, opaque handles, null checks, panic containment, and bindgen or cbindgen setup. | Python bindings (see `rust-python-pyo3-bindings`) or WebAssembly (see `rust-wasm-and-wasm-bindgen`). |
+| `rust-python-pyo3-bindings` | Build Python extension modules with PyO3: pyclass and pyfunction APIs, GIL handling, mapping errors to Python exceptions, and packaging wheels with maturin. | C ABI design (see `rust-c-ffi-bindgen-and-abi`). |
+| `rust-wasm-and-wasm-bindgen` | Compile Rust to WebAssembly with wasm-bindgen: JS boundary costs, unsupported std APIs on wasm32, and shrinking .wasm size. | General binary size reduction (see `rust-binary-size-reduction`). |
+| `rust-supply-chain-and-cargo-audit` | Audit dependencies for vulnerabilities, yanked or unmaintained crates, licence issues, duplicates, and untrusted sources with cargo-audit and cargo-deny. | Planning dependency upgrades (see `rust-dependency-upgrade`). |
+| `rust-secrets-and-zeroize` | Handle keys, tokens, and passwords safely: secret wrappers, zeroize on drop, redacted Debug output, no secrets in logs, and constant-time comparison. | Authentication and session design (see `rust-auth-and-session-security`). |
+| `rust-integer-overflow-and-panic-freedom` | Prevent panics, wrapping, and truncation on critical paths: overflow checks, bounds and UTF-8 boundary checks, safe casts, and panic-freedom lints. | DoS through resource exhaustion (see `rust-dos-and-unbounded-input-defense`). |
+| `rust-dos-and-unbounded-input-defense` | Defend parsers, decoders, and servers against resource exhaustion from untrusted input: decompression bombs, length prefixes, deep nesting, slow clients, and hash flooding. | Rate limiting middleware (see `rust-rate-limiting-and-middleware`). |
+| `rust-cryptography-hygiene` | Use cryptography correctly: authenticated encryption, unique nonces, cryptographic RNGs, password hashing, key derivation, and no hand-written primitives. | Password and JWT handling in web auth (see `rust-auth-and-session-security`). |
+
+## 10. Macros, Tooling, Docs & CI/CD
+
+| Skill | Scope | Do not use for |
+|---|---|---|
+| `rust-declarative-macros` | Write, review, or debug macro_rules! macros: fragment specifiers, hygiene and $crate, trailing commas, helper rules, and inspecting expansions. | Procedural macros (see `rust-proc-macro-authoring`). |
+| `rust-proc-macro-authoring` | Write or review procedural macros with syn, quote, and proc-macro2: crate layout, span-preserving diagnostics, generics, hygienic paths, and trybuild tests. | Declarative macro_rules! macros (see `rust-declarative-macros`). |
+| `rust-build-rs-hygiene` | Write, review, or debug build.rs scripts: rerun-if directives, writing only to OUT_DIR, deterministic offline builds, native library links, and custom cfg flags. | Slow build diagnosis in general (see `rust-compile-time-optimization`). |
+| `rust-clippy-and-lint-configuration` | Configure rustc and Clippy lints in Cargo.toml and workspace.lints, use #[expect] with reasons, tune clippy.toml, and ratchet lints onto existing crates. | Turning project rules into broader enforced gates (see `rust-constraint-gates`). |
+| `rust-rustdoc-and-intra-doc-links` | Write and enforce rustdoc: crate and item docs, doctests, intra-doc links, missing_docs and broken-link lints, and docs.rs metadata. | Keeping doctests runnable in CI (see `rust-doctest-and-examples`). |
+| `rust-github-actions-ci` | Design fast, secure, read-only GitHub Actions CI for Rust: least-privilege permissions, pinned actions, caching, fmt/clippy/test/doc jobs, and MSRV matrices. | Supply-chain checks in CI (see `rust-supply-chain-and-cargo-audit`). |
+| `rust-cross-compilation-and-release-builds` | Cross-compile and package Rust binaries with cargo-zigbuild, cross, or native runners: musl, universal macOS binaries, release profiles, and reproducible builds. | Portable source code across platforms (see `rust-cross-platform-portability`). |
+| `rust-docker-minimal-rust-images` | Build small, secure Docker images for Rust with multi-stage and cargo-chef builds, minimal runtime bases, non-root users, and tight .dockerignore files. | Release profile tuning alone (see `rust-cross-compilation-and-release-builds`). |
+| `rust-changelog-and-release-automation` | Set up maintainable releases: changelogs with git-cliff, version bumps and release PRs with release-plz or cargo-release, dry-run gates, tags, and artifacts. | Deciding whether a change is breaking (see `rust-semver-and-breaking-changes`). |
+| `rust-code-review-checklist` | Review a Rust diff, pull request, or snippet with a severity-ordered checklist, write actionable comments, and stay read-only unless asked to change code. | Acting on review feedback you received (see `rust-receiving-code-review`). |

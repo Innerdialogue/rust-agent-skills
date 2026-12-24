@@ -1,6 +1,6 @@
 ---
 name: using-rust-agent-skills
-description: Route a Rust task or compiler/runtime symptom to the right skill in the rust-agent-skills collection. Use at the start of a Rust task when it is unclear which skill applies, when a rustc error code or failure mode could belong to several skills, or when asked which Rust skill to load. Maps tasks to all 70 skills across 7 categories (core workflow, ownership and types, crates and workspaces, async and concurrency, performance, testing, and web and databases), loads only the 1-2 skills the task needs, and hands back control when no skill fits.
+description: Route a Rust task or compiler/runtime symptom to the right skill in the rust-agent-skills collection. Use at the start of a Rust task when it is unclear which skill applies, when a rustc error code or failure mode could belong to several skills, or when asked which Rust skill to load. Maps tasks to all 100 skills across 10 categories (core workflow, ownership and types, crates and workspaces, async and concurrency, performance, testing, web and databases, CLI and systems, unsafe and security, and macros, tooling, and CI/CD), loads only the 1-2 skills the task needs, and hands back control when no skill fits.
 ---
 
 # Using Rust Agent Skills
@@ -138,6 +138,51 @@ This is the router for the `rust-agent-skills` collection. It decides which skil
 | tonic gRPC or async-graphql services | `rust-graphql-and-grpc-services` |
 | Tower middleware ordering, rate limiting, concurrency limits, load shedding | `rust-rate-limiting-and-middleware` |
 
+### By CLI, systems, IO, and networking topic
+
+| Signal | Load |
+|---|---|
+| clap CLI design: derive Parser/Subcommand/ValueEnum, flag/env precedence, shell completions, CLI/library separation | `rust-clap-cli-design` |
+| Path/PathBuf handling, path traversal or symlink escapes, atomic file writes, non-UTF-8 paths, filesystem TOCTOU | `rust-filesystem-and-path-safety` |
+| BufReader/BufWriter, flushing before drop, line buffer reuse, bounded reads with take(), streaming large files | `rust-buffered-io-and-streaming` |
+| Spawning subprocesses with Command, shell injection, pipe deadlocks, child timeouts, kill_on_drop, OS signals | `rust-process-and-signal-handling` |
+| Layered config (defaults, file, env, flags), deny_unknown_fields, startup validation, secrets in config | `rust-config-and-env-loading` |
+| TcpListener/TcpStream/UdpSocket, rustls, message framing, partial reads/writes, socket timeouts, certificate verification | `rust-tcp-udp-and-tls-networking` |
+| Portable code across Linux, macOS, Windows: separators, line endings, case sensitivity, cfg(unix)/cfg(windows) | `rust-cross-platform-portability` |
+| stdout vs stderr, TTY detection, NO_COLOR, --json output, ExitCode conventions | `rust-terminal-ux-and-exit-codes` |
+| winnow or nom parsers, contextual parse errors, backtracking blow-ups, nesting and size limits | `rust-parser-combinators` |
+| #![no_std] and embedded crates, core vs alloc, heapless collections, panic-free paths, additive std feature | `rust-embedded-and-no-std` |
+
+### By unsafe Rust, FFI, and security topic
+
+| Signal | Load |
+|---|---|
+| Auditing unsafe blocks, fns, impls for UB; sound safe wrappers around unsafe; aliasing, provenance, MaybeUninit, Send/Sync | `rust-unsafe-soundness-audit` |
+| # Safety docs, // SAFETY comments, safety invariants, undocumented_unsafe_blocks lint | `rust-safety-comments-and-invariants` |
+| C FFI: extern C, repr(C), CStr/CString, opaque handles, catch_unwind at the boundary, bindgen/cbindgen | `rust-c-ffi-bindgen-and-abi` |
+| PyO3 Python extensions, GIL handling, Python exceptions, maturin wheels | `rust-python-pyo3-bindings` |
+| WebAssembly, wasm-bindgen/web-sys, JS boundary costs, unsupported std APIs on wasm32, .wasm size | `rust-wasm-and-wasm-bindgen` |
+| cargo-audit, cargo-deny, RustSec advisories, yanked crates, licence policy, dependency sources | `rust-supply-chain-and-cargo-audit` |
+| Secrets in memory: zeroize, secrecy wrappers, redacted Debug, secrets in logs, constant-time comparison | `rust-secrets-and-zeroize` |
+| Overflow, wrapping, lossy as casts, out-of-bounds indexing, UTF-8 boundary slicing, unwrap on untrusted input, panic-freedom lints | `rust-integer-overflow-and-panic-freedom` |
+| Resource exhaustion from untrusted input: decompression bombs, length prefixes, deep nesting, slow clients, hash flooding | `rust-dos-and-unbounded-input-defense` |
+| Encryption, signing, nonces, AEAD vs ECB/CBC, cryptographic RNGs, password hashing, key derivation | `rust-cryptography-hygiene` |
+
+### By macros, tooling, docs, and CI/CD topic
+
+| Signal | Load |
+|---|---|
+| macro_rules! macros, fragment specifiers, hygiene and $crate, TT munchers, cargo expand | `rust-declarative-macros` |
+| Procedural macros (derive, attribute, function-like) with syn/quote, proc-macro crate layout, span diagnostics | `rust-proc-macro-authoring` |
+| build.rs scripts, rerun-if-changed directives, OUT_DIR, deterministic builds, rustc-check-cfg, rebuild loops | `rust-build-rs-hygiene` |
+| [lints] tables, workspace.lints, lint priorities, #[expect] vs #[allow], clippy.toml, lint ratchet | `rust-clippy-and-lint-configuration` |
+| rustdoc, intra-doc links, missing_docs, broken_intra_doc_links, docs.rs metadata, doc(hidden) | `rust-rustdoc-and-intra-doc-links` |
+| GitHub Actions CI for Rust: permissions, pinned actions, caching, job matrix, MSRV jobs, untrusted PR code | `rust-github-actions-ci` |
+| Cross-compilation, cargo-zigbuild, cross, musl, universal binaries, release profiles, reproducible builds | `rust-cross-compilation-and-release-builds` |
+| Dockerfiles for Rust, multi-stage builds, cargo-chef, distroless/scratch, non-root runtime | `rust-docker-minimal-rust-images` |
+| Changelogs, git-cliff, release-plz, cargo-release, release tags, release artifacts, publishing credentials | `rust-changelog-and-release-automation` |
+| Review someone else's Rust diff or PR with a severity-ordered checklist (distinct from acting on review feedback received) | `rust-code-review-checklist` |
+
 Full catalogue with one-line scopes: [references/skill-catalog.md](references/skill-catalog.md). Worked routing decisions: [references/routing-examples.md](references/routing-examples.md).
 
 ## Common Combinations (load the second only when its phase starts)
@@ -167,5 +212,5 @@ Full catalogue with one-line scopes: [references/skill-catalog.md](references/sk
 
 ## References
 
-- [references/skill-catalog.md](references/skill-catalog.md): all 70 skills in 7 categories, with scope and "do not use for" notes.
+- [references/skill-catalog.md](references/skill-catalog.md): all 100 skills in 10 categories, with scope and "do not use for" notes.
 - [references/routing-examples.md](references/routing-examples.md): worked examples of routing decisions and minimal loading.

@@ -2,16 +2,16 @@
 
 [![CI](https://github.com/Innerdialogue/rust-agent-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/Innerdialogue/rust-agent-skills/actions/workflows/ci.yml)
 
-A central hub of 70 portable AI agent skills for Rust and Cargo work, organised into 7 categories, with a router skill (`using-rust-agent-skills`) that picks the right skill for a task, and one-command installers that copy any or all of the skills into the skills directory of Cursor, Claude Code, Codex, or any other path.
+A central hub of 100 portable AI agent skills for Rust and Cargo work, organised into 10 categories, with a router skill (`using-rust-agent-skills`) that picks the right skill for a task, and one-command installers that copy any or all of the skills into the skills directory of Cursor, Claude Code, Codex, or any other path.
 
-The collection contains the 12 flagship skills, each of which also has its own standalone repository with executable Cargo fixtures; the `using-rust-agent-skills` router; and 57 focused domain skills covering ownership and types, crates and workspaces, async and concurrency, performance, testing, and web services and databases.
+The collection contains the 12 flagship skills, each of which also has its own standalone repository with executable Cargo fixtures; the `using-rust-agent-skills` router; and 87 focused domain skills covering ownership and types, crates and workspaces, async and concurrency, performance, testing, web services and databases, CLI and systems, unsafe Rust and security, and macros, tooling, and CI/CD.
 
 ## Quick install
 
 Clone this repository, then from its root:
 
 ```sh
-# List all available skills (70)
+# List all available skills (100)
 sh scripts/install.sh --list
 
 # Install all skills for Cursor (~/.cursor/skills, the default target)
@@ -42,7 +42,7 @@ You can also copy a `skills/<name>/` folder by hand into your agent's skills dir
 
 ## Skills
 
-The 70 skills are grouped into 7 categories of 10. Start with [`using-rust-agent-skills`](skills/using-rust-agent-skills/SKILL.md) if you are not sure which skill fits a task. **Flagship** marks the 12 flagship skills that also have a standalone repository with executable Cargo fixtures.
+The 100 skills are grouped into 10 categories of 10. Start with [`using-rust-agent-skills`](skills/using-rust-agent-skills/SKILL.md) if you are not sure which skill fits a task. **Flagship** marks the 12 flagship skills that also have a standalone repository with executable Cargo fixtures.
 
 ### 1. Core Engineering & Workflow
 
@@ -149,7 +149,52 @@ The 70 skills are grouped into 7 categories of 10. Start with [`using-rust-agent
 | [`rust-graphql-and-grpc-services`](skills/rust-graphql-and-grpc-services/SKILL.md) | Build tonic gRPC and async-graphql APIs with deadlines, error mapping, streaming backpressure, and DataLoaders. | MIT | — |
 | [`rust-rate-limiting-and-middleware`](skills/rust-rate-limiting-and-middleware/SKILL.md) | Configure Tower middleware with correct ordering, per-key rate limiting, concurrency limits, timeouts, and load shedding. | MIT | — |
 
-The 12 flagship `SKILL.md` files and their `references/` folders are copied verbatim from their standalone repositories. The router and the 57 domain skills are written for this hub.
+### 8. CLI, Systems, IO & Networking
+
+| Skill | What it does | Licence | Standalone repo |
+| --- | --- | --- | --- |
+| [`rust-clap-cli-design`](skills/rust-clap-cli-design/SKILL.md) | Design or refactor clap CLIs with derive (Parser, Subcommand, ValueEnum): flag/env precedence, shell completions, and separating parsing from testable library logic. | MIT | — |
+| [`rust-filesystem-and-path-safety`](skills/rust-filesystem-and-path-safety/SKILL.md) | Handle Path/PathBuf safely: prevent path traversal and symlink escapes, write files atomically, handle non-UTF-8 paths, and avoid filesystem TOCTOU races. | MIT | — |
+| [`rust-buffered-io-and-streaming`](skills/rust-buffered-io-and-streaming/SKILL.md) | Optimise or fix buffered I/O (BufReader, BufWriter), flush safely before drop, reuse line buffers, and stream large files without running out of memory. | MIT | — |
+| [`rust-process-and-signal-handling`](skills/rust-process-and-signal-handling/SKILL.md) | Spawn subprocesses safely with std or tokio Command: avoid shell injection and pipe deadlocks, enforce timeouts and kill_on_drop, and handle OS signals. | MIT | — |
+| [`rust-config-and-env-loading`](skills/rust-config-and-env-loading/SKILL.md) | Load layered configuration (defaults, file, env, CLI flags) with strict serde deserialisation, startup validation, and secrets kept out of files and logs. | MIT | — |
+| [`rust-tcp-udp-and-tls-networking`](skills/rust-tcp-udp-and-tls-networking/SKILL.md) | Write TCP, UDP, and rustls TLS networking code with message framing, partial read/write handling, timeouts, and safe certificate verification. | MIT | — |
+| [`rust-cross-platform-portability`](skills/rust-cross-platform-portability/SKILL.md) | Write or audit portable Rust across Linux, macOS, and Windows: path separators, line endings, case sensitivity, and clean cfg(unix)/cfg(windows) isolation. | MIT | — |
+| [`rust-terminal-ux-and-exit-codes`](skills/rust-terminal-ux-and-exit-codes/SKILL.md) | Design CLI terminal output: separate stdout data from stderr diagnostics, detect TTYs, respect NO_COLOR, support --json, and return conventional exit codes. | MIT | — |
+| [`rust-parser-combinators`](skills/rust-parser-combinators/SKILL.md) | Write zero-copy parsers with winnow or nom, produce contextual parse errors, avoid exponential backtracking, and enforce nesting and input size limits. | MIT | — |
+| [`rust-embedded-and-no-std`](skills/rust-embedded-and-no-std/SKILL.md) | Write or port no_std and embedded crates: core versus alloc, fixed-capacity collections such as heapless, panic-free paths, and an additive std feature. | MIT | — |
+
+### 9. Unsafe Rust, FFI & Security Auditing
+
+| Skill | What it does | Licence | Standalone repo |
+| --- | --- | --- | --- |
+| [`rust-unsafe-soundness-audit`](skills/rust-unsafe-soundness-audit/SKILL.md) | Audit unsafe code for undefined behaviour (aliasing, provenance, alignment, validity, MaybeUninit, Send/Sync, FFI), wrap it in sound safe APIs, and check with Miri. | MIT | — |
+| [`rust-safety-comments-and-invariants`](skills/rust-safety-comments-and-invariants/SKILL.md) | Write or review # Safety docs, // SAFETY comments, and safety invariants, and enable Clippy lints for undocumented unsafe code. | MIT | — |
+| [`rust-c-ffi-bindgen-and-abi`](skills/rust-c-ffi-bindgen-and-abi/SKILL.md) | Write or review Rust/C boundaries: extern C, repr(C), C strings, opaque handles, null checks, panic containment, and bindgen or cbindgen setup. | MIT | — |
+| [`rust-python-pyo3-bindings`](skills/rust-python-pyo3-bindings/SKILL.md) | Build Python extension modules with PyO3: pyclass and pyfunction APIs, GIL handling, mapping errors to Python exceptions, and packaging wheels with maturin. | MIT | — |
+| [`rust-wasm-and-wasm-bindgen`](skills/rust-wasm-and-wasm-bindgen/SKILL.md) | Compile Rust to WebAssembly with wasm-bindgen: JS boundary costs, unsupported std APIs on wasm32, and shrinking .wasm size. | MIT | — |
+| [`rust-supply-chain-and-cargo-audit`](skills/rust-supply-chain-and-cargo-audit/SKILL.md) | Audit dependencies for vulnerabilities, yanked or unmaintained crates, licence issues, duplicates, and untrusted sources with cargo-audit and cargo-deny. | MIT | — |
+| [`rust-secrets-and-zeroize`](skills/rust-secrets-and-zeroize/SKILL.md) | Handle keys, tokens, and passwords safely: secret wrappers, zeroize on drop, redacted Debug output, no secrets in logs, and constant-time comparison. | MIT | — |
+| [`rust-integer-overflow-and-panic-freedom`](skills/rust-integer-overflow-and-panic-freedom/SKILL.md) | Prevent panics, wrapping, and truncation on critical paths: overflow checks, bounds and UTF-8 boundary checks, safe casts, and panic-freedom lints. | MIT | — |
+| [`rust-dos-and-unbounded-input-defense`](skills/rust-dos-and-unbounded-input-defense/SKILL.md) | Defend parsers, decoders, and servers against resource exhaustion from untrusted input: decompression bombs, length prefixes, deep nesting, slow clients, and hash flooding. | MIT | — |
+| [`rust-cryptography-hygiene`](skills/rust-cryptography-hygiene/SKILL.md) | Use cryptography correctly: authenticated encryption, unique nonces, cryptographic RNGs, password hashing, key derivation, and no hand-written primitives. | MIT | — |
+
+### 10. Macros, Tooling, Docs & CI/CD
+
+| Skill | What it does | Licence | Standalone repo |
+| --- | --- | --- | --- |
+| [`rust-declarative-macros`](skills/rust-declarative-macros/SKILL.md) | Write, review, or debug macro_rules! macros: fragment specifiers, hygiene and $crate, trailing commas, helper rules, and inspecting expansions. | MIT | — |
+| [`rust-proc-macro-authoring`](skills/rust-proc-macro-authoring/SKILL.md) | Write or review procedural macros with syn, quote, and proc-macro2: crate layout, span-preserving diagnostics, generics, hygienic paths, and trybuild tests. | MIT | — |
+| [`rust-build-rs-hygiene`](skills/rust-build-rs-hygiene/SKILL.md) | Write, review, or debug build.rs scripts: rerun-if directives, writing only to OUT_DIR, deterministic offline builds, native library links, and custom cfg flags. | MIT | — |
+| [`rust-clippy-and-lint-configuration`](skills/rust-clippy-and-lint-configuration/SKILL.md) | Configure rustc and Clippy lints in Cargo.toml and workspace.lints, use #[expect] with reasons, tune clippy.toml, and ratchet lints onto existing crates. | MIT | — |
+| [`rust-rustdoc-and-intra-doc-links`](skills/rust-rustdoc-and-intra-doc-links/SKILL.md) | Write and enforce rustdoc: crate and item docs, doctests, intra-doc links, missing_docs and broken-link lints, and docs.rs metadata. | MIT | — |
+| [`rust-github-actions-ci`](skills/rust-github-actions-ci/SKILL.md) | Design fast, secure, read-only GitHub Actions CI for Rust: least-privilege permissions, pinned actions, caching, fmt/clippy/test/doc jobs, and MSRV matrices. | MIT | — |
+| [`rust-cross-compilation-and-release-builds`](skills/rust-cross-compilation-and-release-builds/SKILL.md) | Cross-compile and package Rust binaries with cargo-zigbuild, cross, or native runners: musl, universal macOS binaries, release profiles, and reproducible builds. | MIT | — |
+| [`rust-docker-minimal-rust-images`](skills/rust-docker-minimal-rust-images/SKILL.md) | Build small, secure Docker images for Rust with multi-stage and cargo-chef builds, minimal runtime bases, non-root users, and tight .dockerignore files. | MIT | — |
+| [`rust-changelog-and-release-automation`](skills/rust-changelog-and-release-automation/SKILL.md) | Set up maintainable releases: changelogs with git-cliff, version bumps and release PRs with release-plz or cargo-release, dry-run gates, tags, and artifacts. | MIT | — |
+| [`rust-code-review-checklist`](skills/rust-code-review-checklist/SKILL.md) | Review a Rust diff, pull request, or snippet with a severity-ordered checklist, write actionable comments, and stay read-only unless asked to change code. | MIT | — |
+
+The 12 flagship `SKILL.md` files and their `references/` folders are copied verbatim from their standalone repositories. The router and the 87 domain skills are written for this hub.
 
 ### Fixtures live in the standalone repositories
 
@@ -176,7 +221,7 @@ rust-agent-skills/
     ├── rust-systematic-debugging/
     │   ├── SKILL.md
     │   └── references/
-    ├── ...                   # 70 skill folders in total
+    ├── ...                   # 100 skill folders in total
     └── rust-safe-refactor/
         ├── SKILL.md
         ├── references/
@@ -198,7 +243,7 @@ From the repository root:
 sh scripts/verify.sh
 ```
 
-The script discovers every skill folder under `skills/`, checks that there are at least 70 and that each `skills/<name>/SKILL.md` has valid YAML frontmatter (`name` matching the folder, non-empty `description`), that every `references/` link in the skill files resolves, that `skills/rust-safe-refactor/LICENSE` and `NOTICE` are present, that every relative link in `README.md`, `AGENTS.md`, and `llms.txt` resolves and that `README.md` and `llms.txt` link every skill, that `scripts/install.sh` parses under `sh` and `dash`, and that `--list` and `--all --target <temporary directory>` install every discovered skill identically. It also checks that the installer rejects invalid names and that `--dry-run` writes nothing. It uses a temporary directory and removes it afterwards.
+The script discovers every skill folder under `skills/`, checks that there are at least 100 and that each `skills/<name>/SKILL.md` has valid YAML frontmatter (`name` matching the folder, non-empty `description`), that every `references/` link in the skill files resolves, that `skills/rust-safe-refactor/LICENSE` and `NOTICE` are present, that every relative link in `README.md`, `AGENTS.md`, and `llms.txt` resolves and that `README.md` and `llms.txt` link every skill, that `scripts/install.sh` parses under `sh` and `dash`, and that `--list` and `--all --target <temporary directory>` install every discovered skill identically. It also checks that the installer rejects invalid names and that `--dry-run` writes nothing. It uses a temporary directory and removes it afterwards.
 
 CI runs the same command on every push and pull request to `main` (see [`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
 
@@ -236,4 +281,4 @@ The 12 flagship skills name their upstream source in an Attribution section of t
 | `rust-test-driven-development` | Inspired by [obra/superpowers](https://github.com/obra/superpowers) (MIT, Jesse Vincent) |
 | `rust-performance-optimization` | Inspired by [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (MIT, Addy Osmani) |
 
-The router and the 57 domain skills are original to this repository and are covered by the root MIT licence.
+The router and the 87 domain skills are original to this repository and are covered by the root MIT licence.

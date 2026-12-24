@@ -7,7 +7,7 @@
 
 set -u
 
-MIN_SKILLS=70
+MIN_SKILLS=100
 
 SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
 REPO_ROOT=$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd -P)
@@ -30,7 +30,7 @@ for d in skills/*/; do
   if [ -f "$d/SKILL.md" ]; then
     printf '%s\n' "$n" >> "$TMP/skills.txt"
   else
-    fail "MISSING $d/SKILL.md"
+    fail "MISSING ${d%/}/SKILL.md"
   fi
 done
 LC_ALL=C sort "$TMP/skills.txt" -o "$TMP/skills.txt"
